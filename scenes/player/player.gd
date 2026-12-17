@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name Player
 @onready var neck: Node3D = $Neck
 @onready var interact_ray: RayCast3D = $Neck/Camera3D/InteractRay
-@export var SENS: float = 0.13
+@export var SENS: float = 0.013
 
 #ytt
 

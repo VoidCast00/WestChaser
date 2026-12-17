@@ -1,7 +1,6 @@
 extends Node3D
 var isPlayerIn = false
 var isGeneratorRunning = false
-var counted = false
 @export var omni_light_3d: OmniLight3D
 @export var first_after: OmniLight3D
 @export var second_after: OmniLight3D
@@ -13,20 +12,28 @@ func _ready() -> void:
 	trird_after.light_energy = 0
 
 func _process(delta: float) -> void:
-	if isPlayerIn:
-		if Input.is_action_just_pressed("interact") and Global.curItemName == "Canister":
-			isGeneratorRunning = true
-			
-			first_after.light_energy = 2
-			second_after.light_energy = 2
-			trird_after.light_energy = 2
-	if isGeneratorRunning:
-		if counted == false:
-			counted = true
-			Global.generatorsRunning += 1
+	if isPlayerIn and not isGeneratorRunning and Input.is_action_just_pressed("interact") and Global.curItemName == "Canister":
+		var target = Global.playerRef.interact_ray.get_collider()
+		if target and target.is_in_group("interactable"):
+			return
 
-func _on_area_3d_body_entered(player: Node3D) -> void:
-	isPlayerIn = true
+		isGeneratorRunning = true
+		Global.generatorsRunning += 1
+		Inventory.inventory[Inventory.selected_slot] = null
+		Inventory.inventory_changed.emit()
+		Inventory.select_slot(Inventory.selected_slot)
+
+		first_after.light_energy = 2
+		second_after.light_energy = 2
+		trird_after.light_energy = 2
+
+		if Global.generatorsRunning == 3:
+			get_tree().set_group("roofLight", "light_energy", 10.0)
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is Player:
+		isPlayerIn = true
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
-	isPlayerIn = false
+	if body is Player:
+		isPlayerIn = false

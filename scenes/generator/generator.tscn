@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bw0htwu8pd0y" path="res://scenes/generator/generator.gd" id="2_rmiv3"]
 [ext_resource type="Texture2D" uid="uid://ci6nr6ujte5ul" path="res://goyslop/Generator/Generator_Metallic.png" id="3_xbvhi"]
 [ext_resource type="Texture2D" uid="uid://c4kg4uk7q3okc" path="res://goyslop/Generator/Generator_Base_Color.png" id="4_bdebr"]
+[ext_resource type="PackedScene" uid="uid://d2mly6wu2nisy" path="res://lightBulb.glb" id="5_xbvhi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3lw3g"]
 albedo_texture = ExtResource("3_xbvhi")
@@ -28,10 +29,10 @@ first_after = NodePath("firstAfter")
 second_after = NodePath("secondAfter")
 trird_after = NodePath("trirdAfter")
 
-[node name="Frame" parent="." index="0" unique_id=1140130878]
+[node name="Frame" parent="." index="0" unique_id=1968842964]
 surface_material_override/0 = SubResource("StandardMaterial3D_3lw3g")
 
-[node name="Generator" parent="Frame" index="0" unique_id=1038917344]
+[node name="Generator" parent="Frame" index="0" unique_id=134160122]
 surface_material_override/0 = SubResource("StandardMaterial3D_ftr04")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Frame/Generator" index="0" unique_id=1520074521]
@@ -87,6 +88,15 @@ shadow_enabled = true
 shadow_opacity = 0.7
 shadow_blur = 4.0
 omni_range = 1.0
+
+[node name="lightBulb" parent="." index="6" unique_id=422267529 instance=ExtResource("5_xbvhi")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.12137595, 0.1734482, -0.0113138985)
+
+[node name="lightBulb2" parent="." index="7" unique_id=237458615 instance=ExtResource("5_xbvhi")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.12787613, 0.16882381, 0.158366)
+
+[node name="lightBulb3" parent="." index="8" unique_id=1346378379 instance=ExtResource("5_xbvhi")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.12655737, 0.17222975, 0.074762926)
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
