@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cluxsx1ap4rmu"]
 
+[ext_resource type="Script" uid="uid://busnc0ni8whwo" path="res://scenes/main/game.gd" id="1_xp818"]
 [ext_resource type="Script" uid="uid://dk0mdv66ebcoq" path="res://scenes/main/world_environment.gd" id="2_7n45s"]
 [ext_resource type="Script" uid="uid://hw14pc08mjki" path="res://scenes/main/game_manager.gd" id="2_f5b4j"]
 [ext_resource type="PackedScene" uid="uid://c4qiva2hqxqvh" path="res://scenes/levels/maze.tscn" id="3_2vbg6"]
@@ -16,6 +17,9 @@
 [ext_resource type="Resource" uid="uid://bmmtg57js8j81" path="res://data/items/Canister.tres" id="12_nvk7l"]
 [ext_resource type="PackedScene" uid="uid://b03k4buc774ka" path="res://scenes/generator/generator.tscn" id="14_2okls"]
 [ext_resource type="Script" uid="uid://dpexkaqlc8ebk" path="res://scenes/main/generators.gd" id="15_vhn27"]
+[ext_resource type="AudioStream" uid="uid://bb3jixokkxh1c" path="res://assets/audio/sfx/ambience.mp3" id="18_rb3p6"]
+[ext_resource type="PackedScene" uid="uid://d4gpvcmu0y2eo" path="res://gate.tscn" id="19_rb3p6"]
+[ext_resource type="AudioStream" uid="uid://c7r22v2h7xeii" path="res://assets/audio/music/ye_hh_happy_holidays.mp3" id="20_knyav"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_8iceo"]
 
@@ -44,7 +48,12 @@ geometry_parsed_geometry_type = 0
 agent_height = 2.0
 agent_radius = 0.4
 
-[node name="Game" type="Node3D" unique_id=1074895714]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3lw3g"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 1)
+
+[node name="Game" type="Node3D" unique_id=1074895714 node_paths=PackedStringArray("audio_stream_player")]
+script = ExtResource("1_xp818")
+audio_stream_player = NodePath("AudioStreamPlayer")
 
 [node name="moonPivot" type="Node3D" parent="." unique_id=924020870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 500, 0)
@@ -56,38 +65,41 @@ cast_shadow = 0
 mesh = SubResource("SphereMesh_8iceo")
 surface_material_override/0 = SubResource("StandardMaterial3D_7n45s")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1477934039 node_paths=PackedStringArray("moonlight", "moon_pivot")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1477934039 node_paths=PackedStringArray("moon_pivot")]
 environment = SubResource("Environment_ohxaf")
 script = ExtResource("2_7n45s")
-moonlight = NodePath("")
 moon_pivot = NodePath("../moonPivot")
 
 [node name="GameManager" type="Node" parent="." unique_id=500077631]
 script = ExtResource("2_f5b4j")
 
 [node name="Player" parent="." unique_id=1761557711 instance=ExtResource("3_pnp1i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014841557, 4.0116487, 0.013516188)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.012, 0.014)
 collision_mask = 14
 
 [node name="Items" type="Node3D" parent="." unique_id=1221251968]
 
 [node name="itemSpawner" type="Node" parent="Items" unique_id=1712311219]
 script = ExtResource("5_anm5x")
-items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("8_pgfo6"), ExtResource("9_5lm8k"), ExtResource("7_pgfo6"), ExtResource("11_msvhk"), ExtResource("10_d4olb"), ExtResource("10_d4olb"), ExtResource("12_nvk7l")])
+items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("8_pgfo6"), ExtResource("9_5lm8k"), ExtResource("7_pgfo6"), ExtResource("11_msvhk"), ExtResource("10_d4olb"), ExtResource("10_d4olb"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l")])
 
 [node name="battery" parent="Items" unique_id=1010650614 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7829094, 0)
+visible = false
 itemData = ExtResource("9_5lm8k")
 
 [node name="Interactables" parent="Items" unique_id=325103204 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0892663, 6.099114, 0.0831213)
+visible = false
 itemData = ExtResource("11_msvhk")
 
 [node name="Generator" parent="Items" unique_id=1686022046 instance=ExtResource("14_2okls")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.0028867722, 0.9164101, 4.48216)
+visible = false
 
 [node name="Interactables2" parent="Items" unique_id=976288819 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4765582, 6.1387396, 0.1440618)
+visible = false
 itemData = ExtResource("12_nvk7l")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=670829148]
@@ -102,3 +114,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2.0818849)
 
 [node name="generators" type="Node3D" parent="." unique_id=565886607]
 script = ExtResource("15_vhn27")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1010783424]
+stream = ExtResource("18_rb3p6")
+
+[node name="Gate" parent="." unique_id=2083536130 instance=ExtResource("19_rb3p6")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 75, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1053250927]
+visible = false
+
+[node name="Control" type="PanelContainer" parent="CanvasLayer" unique_id=1181863053]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3lw3g")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=138042360]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "YOU WIN!!!!!!!
+HAPPY HOLIDAYS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1399842866]
+stream = ExtResource("20_knyav")

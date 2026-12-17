@@ -5,11 +5,13 @@ var isGeneratorRunning = false
 @export var first_after: OmniLight3D
 @export var second_after: OmniLight3D
 @export var trird_after: OmniLight3D
+@export var audio_stream_player_3d: AudioStreamPlayer3D
 
 func _ready() -> void:
 	first_after.light_energy = 0
 	second_after.light_energy = 0
 	trird_after.light_energy = 0
+	
 
 func _process(delta: float) -> void:
 	if isPlayerIn and not isGeneratorRunning and Input.is_action_just_pressed("interact") and Global.curItemName == "Canister":
@@ -26,9 +28,10 @@ func _process(delta: float) -> void:
 		first_after.light_energy = 2
 		second_after.light_energy = 2
 		trird_after.light_energy = 2
-
-		if Global.generatorsRunning == 3:
-			get_tree().set_group("roofLight", "light_energy", 10.0)
+		
+			
+	if not audio_stream_player_3d.playing and isGeneratorRunning == true:
+			audio_stream_player_3d.play()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:

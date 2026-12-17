@@ -7,6 +7,7 @@ var playerRef:Player
 var generatorsRunning = 0
 var rooms:Array[Rect2i]= []
 var canSee = false
+var escaped = false
 var maze: GridMap
 signal healthUp
 signal healDown

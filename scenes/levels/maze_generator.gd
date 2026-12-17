@@ -2,7 +2,7 @@ extends Node
 
 @export var roof_light: PackedScene
 
-@export var MAZE_SIZE: Vector3i = Vector3i(100, 6,100)
+@export var MAZE_SIZE: Vector3i = Vector3i(50, 6,50)
 @export var WALL_HEIGHT: int = 3
 @onready var maze: GridMap = $".."
 var startingCell := Vector2i.ZERO
@@ -26,7 +26,7 @@ func _ready() -> void:
 	resetMaze(MAZE_SIZE, true)
 	buildRoof(MAZE_SIZE)
 	MazeRecursiveDivision()
-	#get_parent().get_parent().bake_navigation_mesh()
+	get_parent().get_parent().bake_navigation_mesh()
 	chooseGeneratorRooms()
 	spawnLights()
 
@@ -229,5 +229,7 @@ func random_odd(a: int, b: int) -> int:
 	if lo > hi:
 		lo = hi
 	return 2 * randi_range(lo, hi) + 1
+	
+
 	
 	

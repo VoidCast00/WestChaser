@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ci6nr6ujte5ul" path="res://goyslop/Generator/Generator_Metallic.png" id="3_xbvhi"]
 [ext_resource type="Texture2D" uid="uid://c4kg4uk7q3okc" path="res://goyslop/Generator/Generator_Base_Color.png" id="4_bdebr"]
 [ext_resource type="PackedScene" uid="uid://d2mly6wu2nisy" path="res://lightBulb.glb" id="5_xbvhi"]
+[ext_resource type="AudioStream" uid="uid://0xohbgmfd5oo" path="res://assets/audio/sfx/engine.mp3" id="6_bdebr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3lw3g"]
 albedo_texture = ExtResource("3_xbvhi")
@@ -21,18 +22,19 @@ data = PackedVector3Array(-0.18259999, -0.20709999, 0.2658, 0.18259999, -0.20709
 [sub_resource type="BoxShape3D" id="BoxShape3D_8iceo"]
 size = Vector3(1.5, 1.5, 1.5)
 
-[node name="Generator" unique_id=1686022046 node_paths=PackedStringArray("omni_light_3d", "first_after", "second_after", "trird_after") instance=ExtResource("1_fn663")]
+[node name="Generator" unique_id=1686022046 node_paths=PackedStringArray("omni_light_3d", "first_after", "second_after", "trird_after", "audio_stream_player_3d") instance=ExtResource("1_fn663")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("2_rmiv3")
 omni_light_3d = NodePath("alwaysLight")
 first_after = NodePath("firstAfter")
 second_after = NodePath("secondAfter")
 trird_after = NodePath("trirdAfter")
+audio_stream_player_3d = NodePath("AudioStreamPlayer3D")
 
-[node name="Frame" parent="." index="0" unique_id=1968842964]
+[node name="Frame" parent="." index="0" unique_id=1140130878]
 surface_material_override/0 = SubResource("StandardMaterial3D_3lw3g")
 
-[node name="Generator" parent="Frame" index="0" unique_id=134160122]
+[node name="Generator" parent="Frame" index="0" unique_id=1038917344]
 surface_material_override/0 = SubResource("StandardMaterial3D_ftr04")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Frame/Generator" index="0" unique_id=1520074521]
@@ -65,7 +67,7 @@ shadow_blur = 4.0
 omni_range = 2.0
 
 [node name="firstAfter" type="OmniLight3D" parent="." index="3" unique_id=1865518904]
-transform = Transform3D(0.33333334, 0, 0, 0, 0.33333334, 0, 0, 0, 0.33333334, -0.10018377, 0.23432189, 0.15006933)
+transform = Transform3D(0.33333334, 0, 0, 0, 0.33333334, 0, 0, 0, 0.33333334, -0.13778308, 0.23114978, 0.18015409)
 light_color = Color(0.9625998, 0.9484692, 0, 1)
 light_energy = 4.0
 shadow_enabled = true
@@ -73,7 +75,7 @@ shadow_opacity = 0.7
 shadow_blur = 4.0
 
 [node name="secondAfter" type="OmniLight3D" parent="." index="4" unique_id=81654836]
-transform = Transform3D(0.33333132, 0, -0.0011635505, 0, 0.33333334, 0, 0.0011635505, 0, 0.33333132, -0.111519, 0.24052422, 0.0694295)
+transform = Transform3D(0.33333132, 0, -0.0011635505, 0, 0.33333334, 0, 0.0011635505, 0, 0.33333132, -0.15455095, 0.24052422, 0.07492546)
 light_color = Color(0.9625998, 0.9484692, 0, 1)
 light_energy = 4.0
 shadow_enabled = true
@@ -81,7 +83,7 @@ shadow_opacity = 0.7
 shadow_blur = 4.0
 
 [node name="trirdAfter" type="OmniLight3D" parent="." index="5" unique_id=586573944]
-transform = Transform3D(0.33333334, 0, 0, 0, 0.33333334, 0, 0, 0, 0.33333334, -0.107679754, 0.2354461, -0.010273894)
+transform = Transform3D(0.33333334, 0, 0, 0, 0.33333334, 0, 0, 0, 0.33333334, -0.1301077, 0.2354461, -0.0377303)
 light_color = Color(0.9625998, 0.9484692, 0, 1)
 light_energy = 4.0
 shadow_enabled = true
@@ -97,6 +99,11 @@ transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.12787613, 0.16882
 
 [node name="lightBulb3" parent="." index="8" unique_id=1346378379 instance=ExtResource("5_xbvhi")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -0.12655737, 0.17222975, 0.074762926)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="9" unique_id=282347215]
+stream = ExtResource("6_bdebr")
+volume_db = -7.429
+max_distance = 15.0
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

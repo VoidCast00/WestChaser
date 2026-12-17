@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d4gpvcmu0y2eo"]
+
+[ext_resource type="PackedScene" uid="uid://c6qyor0ufuhif" path="res://Gate.glb" id="1_15vrf"]
+[ext_resource type="Script" uid="uid://0llgkvbi5q1c" path="res://gate.gd" id="2_ikl61"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5lukw"]
+
+[node name="Gate" unique_id=2083536130 instance=ExtResource("1_15vrf")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("2_ikl61")
+
+[node name="Area3D" type="Area3D" parent="." index="5" unique_id=296139826]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=819000659]
+transform = Transform3D(17.5, 0, 0, 0, 15, 0, 0, 0, 15, 0, 5, 0)
+shape = SubResource("BoxShape3D_5lukw")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
