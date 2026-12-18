@@ -8,8 +8,6 @@
 [ext_resource type="Script" uid="uid://bpqqfboox67ly" path="res://scenes/main/item_spawner.gd" id="5_anm5x"]
 [ext_resource type="Script" uid="uid://ey1p1ft7pgdv" path="res://scripts/resources/ItemData.gd" id="6_vs3mj"]
 [ext_resource type="PackedScene" uid="uid://tdo66p43qsls" path="res://scenes/items/interactables.tscn" id="6_yk2rw"]
-[ext_resource type="Resource" uid="uid://bp505h7c2spk8" path="res://data/items/Cutter.tres" id="7_pgfo6"]
-[ext_resource type="Resource" uid="uid://d0l6qogrvw04e" path="res://data/items/Hammer.tres" id="8_pgfo6"]
 [ext_resource type="Resource" uid="uid://dx8rj4w0i3ll7" path="res://data/items/Battery.tres" id="9_5lm8k"]
 [ext_resource type="Resource" uid="uid://cx5uqbnj3e6fg" path="res://data/items/uranium_rod.tres" id="10_d4olb"]
 [ext_resource type="Resource" uid="uid://dp7a1wkg0dn7k" path="res://data/items/masterKey.tres" id="11_msvhk"]
@@ -51,9 +49,11 @@ agent_radius = 0.4
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3lw3g"]
 bg_color = Color(0.004019165, 0.004019165, 0.004019165, 1)
 
-[node name="Game" type="Node3D" unique_id=1074895714 node_paths=PackedStringArray("audio_stream_player")]
+[node name="Game" type="Node3D" unique_id=1074895714 node_paths=PackedStringArray("audio_stream_player", "label", "label_2")]
 script = ExtResource("1_xp818")
 audio_stream_player = NodePath("AudioStreamPlayer")
+label = NodePath("notifier/Label")
+label_2 = NodePath("notifier/Label2")
 
 [node name="moonPivot" type="Node3D" parent="." unique_id=924020870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 500, 0)
@@ -81,7 +81,7 @@ collision_mask = 14
 
 [node name="itemSpawner" type="Node" parent="Items" unique_id=1712311219]
 script = ExtResource("5_anm5x")
-items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("8_pgfo6"), ExtResource("9_5lm8k"), ExtResource("7_pgfo6"), ExtResource("11_msvhk"), ExtResource("10_d4olb"), ExtResource("10_d4olb"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l")])
+items = Array[ExtResource("6_vs3mj")]([ExtResource("10_d4olb"), ExtResource("11_msvhk"), ExtResource("10_d4olb"), ExtResource("10_d4olb"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l"), ExtResource("12_nvk7l")])
 
 [node name="battery" parent="Items" unique_id=1010650614 instance=ExtResource("6_yk2rw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7829094, 0)
@@ -142,3 +142,31 @@ vertical_alignment = 1
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1399842866]
 stream = ExtResource("20_knyav")
+
+[node name="notifier" type="CanvasLayer" parent="." unique_id=258478942]
+
+[node name="Label" type="Label" parent="notifier" unique_id=1191240043]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.5
+offset_top = -362.0
+offset_right = 88.5
+offset_bottom = -279.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 60
+text = "i need"
+
+[node name="Label2" type="Label" parent="notifier" unique_id=2030535146]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -376.0
+offset_top = 127.0
+offset_bottom = 196.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 50
+text = "Generators: 0/3"

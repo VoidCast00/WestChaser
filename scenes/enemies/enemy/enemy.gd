@@ -20,6 +20,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(delta: float) -> void:
+	if global_position.y < 0:
+		global_position.y = Global.spawnHeight
 	if Global.canSee == true:
 		timer = 3.0
 		if not music.playing:

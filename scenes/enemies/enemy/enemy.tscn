@@ -84,7 +84,7 @@ root_task = SubResource("BTDynamicSelector_b6002")
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1097767646 node_paths=PackedStringArray("music")]
 collision_layer = 2
-collision_mask = 13
+collision_mask = 9
 script = ExtResource("1_7k104")
 music = NodePath("AudioStreamPlayer3D")
 

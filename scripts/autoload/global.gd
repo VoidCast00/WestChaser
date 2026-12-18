@@ -9,6 +9,9 @@ var rooms:Array[Rect2i]= []
 var canSee = false
 var escaped = false
 var maze: GridMap
+var nofifierShow = false
+var notifierText = ""
+var timer = 0
 signal healthUp
 signal healDown
 var lastSeenPlayerPos:Vector3
