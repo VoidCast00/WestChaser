@@ -12,12 +12,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if isPlayerIn and Input.is_action_just_pressed("interact")  and Global.generatorsRunning >= 3 and Global.curItemName == "Master Key":
 		Global.escaped = true
-	if isPlayerIn and Input.is_action_just_pressed("interact") and not Global.curItemName == "Master Key" and not Global.curItemName == "Canister" and Global.timer <= 0:
+	if isPlayerIn and Input.is_action_just_pressed("interact") and not Global.curItemName == "Master Key" and Global.timer <= 0:
 		Global.timer = 3
 		Global.nofifierShow = true
 		temp = false
 		Global.notifierText = "Master Key"
-	if isPlayerIn and Input.is_action_just_pressed("interact") and Global.generatorsRunning >= 3 and not Global.curItemName == "Canister" and Global.timer <= 0:
+	if isPlayerIn and Input.is_action_just_pressed("interact") and Global.generatorsRunning < 3 and Global.timer <= 0:
 		Global.timer = 3
 		Global.nofifierShow = true
 		temp = false
